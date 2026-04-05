@@ -1,0 +1,39 @@
+
+print("SISTEM DIAGNOSA PENYAKIT")
+print("Jawab dengan 'ya' atau 'tidak'\n")
+
+demam = input("Apakah Anda mengalami demam? (ya/tidak): ").lower()
+demam_tinggi = input("Apakah demam tinggi? (ya/tidak): ").lower()
+pilek = input("Apakah Anda pilek? (ya/tidak): ").lower()
+batuk = input("Apakah Anda batuk? (ya/tidak): ").lower()
+sesak = input("Apakah Anda sesak napas? (ya/tidak): ").lower()
+sakit_kepala = input("Apakah Anda sakit kepala? (ya/tidak): ").lower()
+nyeri_otot = input("Apakah Anda nyeri otot? (ya/tidak): ").lower()
+
+print("\n HASIL DIAGNOSA")
+
+#Rule 1: Flu
+if demam == "ya" and demam_tinggi == "tidak" and pilek == "ya" and batuk == "ya":
+    print("Diagnosa: Flu")
+    print("Rule aktif: R1")
+
+#Rule 2: COVID
+elif demam_tinggi == "ya" and batuk == "ya" and sesak == "ya":
+    print("Diagnosa: COVID")
+    print("Rule aktif: R2")
+
+#Rule 3: COVID
+elif demam_tinggi == "ya" and sakit_kepala == "ya" and nyeri_otot == "ya":
+    print("Diagnosa: COVID")
+    print("Rule aktif: R3")
+
+#Rule 4: Demam biasa
+elif (demam_tinggi == "ya" and pilek == "tidak" and batuk == "tidak"
+      and sesak == "tidak" and sakit_kepala == "tidak" and nyeri_otot == "tidak"):
+    print("Diagnosa: Demam Biasa")
+    print("Rule aktif: R4")
+
+#Rule 5: Tidak sesuai
+else:
+    print("Diagnosa: Perlu pemeriksaan lebih lanjut")
+    print("Rule aktif: R5")
